@@ -1,4 +1,4 @@
-# Nombre del Proyecto / Tu Handle
+# Nombre del Proyecto / Link in bio Personal
 
 > 🚧 **Estado:** En desarrollo — próximamente disponible en línea.
 
@@ -17,5 +17,5 @@ Hub personal de enlaces diseñado para reunir mis proyectos, redes y contacto en
 
 ## Tecnologías
 
-* **Frontend:** HTML, CSS, JavaScript 
+* **Frontend:** HTML, CSS, JavaScript.
 
