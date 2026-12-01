@@ -146,3 +146,14 @@ body {
 .modal-backdrop.active .modal-panel {
   transform: translateY(0) scale(1);
 }
+
+@media (max-width: 639px) {
+  .avatar-aura-glow {
+    inset: -9px;
+    filter: blur(10px);
+  }
+
+  .avatar-spinning-ring {
+    padding: 2.5px;
+  }
+}
