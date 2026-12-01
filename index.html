@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristopher Vásquez® | Ing. en Informática</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuración Tailwind y Estilos del Proyecto -->
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-sans antialiased selection:bg-violet-600 selection:text-white relative">
+
+  <!-- Canvas de fondo animado: fragmentos de código y nodos parpadeando en morado -->
+  <canvas id="code-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Resplandor ambiental superior sutil -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-[600px] h-[280px] bg-violet-700/15 rounded-full blur-[110px] pointer-events-none z-0"></div>
+
+  <!-- Contenedor Principal Centrado (540px max-width) -->
+  <main class="relative z-10 w-full max-w-[540px] mx-auto px-4 sm:px-6 pt-7 sm:pt-11 pb-12 flex flex-col justify-between min-h-screen">
+
+    <div>
+      <!-- (Header) -->
+      <header class="flex items-center justify-between gap-2 mb-9 sm:mb-11">
+        <a href="#" class="font-mono text-sm sm:text-base font-medium text-violet-300 hover:text-white transition-colors tracking-tight">
+          &lt;cristopher.dev /&gt;
+        </a>
+
+        <!-- Píldora de estado -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#120f1d]/90 border border-violet-500/30 backdrop-blur-md shadow-sm">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-400"></span>
+          </span>
+          <span class="font-mono text-[11px] sm:text-xs text-violet-200/95 truncate">
+            Disponible para proyectos / prácticas
+          </span>
+        </div>
+      </header>
+
+      <!-- 2. Sección Hero: Subtítulo + Nombre + Foto Circular Grande con Aura Giratoria -->
+      <section class="mb-8 sm:mb-10">
+        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-violet-400 mb-4">
+          // ESTUDIANTE DE INGENIERÍA EN INFORMÁTICA &middot; 1ER AÑO
+        </p>
+
+        <!-- Disposición equilibrada entre el nombre y el avatar circular -->
+        <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-6 mb-5">
+
+          <!-- Nombre Principal con escala visual balanceada -->
+          <div class="min-w-0">
+            <h1 style="font-size: clamp(2.15rem, 6vw, 2.85rem);" class="font-display font-bold leading-[1.08] tracking-tight text-white">
+              Cristopher<br />
+              <span class="text-[#c084fc]">Sandoval</span><span class="cursor-blink font-mono">_</span>
+            </h1>
+          </div>
+
+          <!-- Imagen de Perfil  -->
+          <div class="relative self-start sm:self-center shrink-0 group">
+            <!-- Aura exterior morada pulsante -->
+            <div class="avatar-aura-glow"></div>
+
+            <!-- Anillo neón giratorio -->
+            <div class="avatar-spinning-ring">
+              <div class="relative w-[112px] h-[112px] sm:w-[128px] sm:h-[128px] rounded-full bg-[#0e0c18] overflow-hidden flex items-center justify-center">
+
+                <!-- Avatar -->
+                <svg id="default-avatar-svg" viewBox="0 0 200 200" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="bgGrad" cx="50%" cy="35%" r="70%">
+                      <stop offset="0%" stop-color="#221738" />
+                      <stop offset="100%" stop-color="#0b0914" />
+                    </radialGradient>
+                    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#c084fc" />
+                      <stop offset="100%" stop-color="#7c3aed" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="200" height="200" fill="url(#bgGrad)" />
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#8b5cf6" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6" />
+                  <circle cx="100" cy="100" r="64" fill="none" stroke="#c084fc" stroke-opacity="0.15" stroke-width="1" />
+                  <circle cx="100" cy="76" r="24" fill="url(#accentGrad)" fill-opacity="0.22" stroke="#c084fc" stroke-width="2" />
+                  <path d="M56 154 C56 124, 144 124, 144 154" fill="url(#accentGrad)" fill-opacity="0.2" stroke="#a855f7" stroke-width="2" stroke-linecap="round" />
+                  <text x="100" y="83" text-anchor="middle" fill="#f3e8ff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18">&lt;CV/&gt;</text>
+                </svg>
+
+                <!-- Imagen personalizada fija -->
+                <img
+                  id="profile-img"
+                  src="assets/img/imgPerfil.png"
+                  alt="Foto de perfil de Cristopher Vásquez"
+                  
+                />
+              </div>
+            </div>
+
+            <!-- Insignia terminal inferior derecha -->
+            <div class="absolute -bottom-1 -right-1 z-10 w-8 h-8 rounded-full bg-[#120f1d] border border-purple-400/50 flex items-center justify-center shadow-lg" title="Modo Developer">
+              <span class="font-mono text-xs font-bold text-purple-300">&gt;_</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bio -->
+        <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-5">
+          Construyendo bases sólidas en desarrollo de software. Apasionado por la lógica, el diseño limpio y transformar ideas en código funcional.
+        </p>
+
+        <!-- Stack Tecnológico íconos SVG -->
+        <div class="flex flex-wrap items-center gap-2" aria-label="Tecnologías y herramientas">
+          <!-- C# -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="C# / .NET">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" fill="#7c3aed" fill-opacity="0.25" stroke="#a855f7" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M11.5 9.2C10.9 8.7 10.1 8.5 9.3 8.5C7.4 8.5 6 10 6 12C6 14 7.4 15.5 9.3 15.5C10.1 15.5 10.9 15.2 11.5 14.7" stroke="#f3e8ff" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M14.5 9.5V14.5M17 9.5V14.5M13.3 11H18.2M13.3 13H18.2" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>C#</span>
+          </span>
+
+          <!-- HTML5 -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="HTML5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 3L5.45 19.3L12 21.1L18.55 19.3L20 3H4Z" fill="#ea580c" fill-opacity="0.2" stroke="#fb923c" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8.2 7.5H15.8L15.5 10.5H8.5L8.9 14.5L12 15.4L15.1 14.5L15.3 12.5" stroke="#fdba74" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>HTML5</span>
+          </span>
+
+          <!-- CSS3 -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="CSS3">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 3L5.45 19.3L12 21.1L18.55 19.3L20 3H4Z" fill="#2563eb" fill-opacity="0.22" stroke="#60a5fa" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8 7.5H16L12 11.2H15.5L15 15.2L12 16.1L9 15.2L8.8 13.4" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>CSS3</span>
+          </span>
+
+          <!-- JavaScript -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="JavaScript ES6+">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="#eab308" fill-opacity="0.2" stroke="#facc15" stroke-width="1.7"/>
+              <path d="M10.2 10V15.2C10.2 16.3 9.4 17 8.3 17C7.6 17 7.1 16.7 6.8 16.2" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M16.8 10.6C16.4 10.1 15.8 9.9 15.1 9.9C14.1 9.9 13.4 10.5 13.4 11.3C13.4 12.2 14.2 12.6 15.2 13C16.2 13.4 16.9 13.9 16.9 15C16.9 16.1 16 16.9 14.7 16.9C13.8 16.9 13.1 16.6 12.6 16" stroke="#fef08a" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>JavaScript</span>
+          </span>
+
+          <!-- Git -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="Control de versiones Git">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="">
+              <rect x="12" y="2.5" width="13.4" height="13.4" rx="2.5" transform="rotate(45 12 2.5)" fill="#f97316" fill-opacity="0.2" stroke="#fb923c" stroke-width="1.7"/>
+              <circle cx="12" cy="8.5" r="1.5" fill="#fdba74"/>
+              <circle cx="12" cy="15.5" r="1.5" fill="#fdba74"/>
+              <circle cx="15.5" cy="12" r="1.5" fill="#fdba74"/>
+              <path d="M12 10V14M12 10L14.5 11.4" stroke="#fdba74" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Git</span>
+          </span>
+          
+          <!-- GitHub -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="Control de versiones Git">
+            <svg
+            class="w-4 h-4 shrink-0"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 32 32"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M16 1.375c-8.282 0-14.996 6.714-14.996 14.996 0 6.585 4.245 12.18 10.148 14.195l0.106 0.031c0.75 0.141 1.025-0.322 1.025-0.721 0-0.356-0.012-1.3-0.019-2.549-4.171 0.905-5.051-2.012-5.051-2.012-0.288-0.925-0.878-1.685-1.653-2.184l-0.016-0.009c-1.358-0.93 0.105-0.911 0.105-0.911 0.987 0.139 1.814 0.718 2.289 1.53l0.008 0.015c0.554 0.995 1.6 1.657 2.801 1.657 0.576 0 1.116-0.152 1.582-0.419l-0.016 0.008c0.072-0.791 0.421-1.489 0.949-2.005l0.001-0.001c-3.33-0.375-6.831-1.665-6.831-7.41 0-1.521 0.587-2.905 1.547-3.938l-0.003 0.004c-0.203-0.542-0.321-1.168-0.321-1.821 0-0.777 0.166-1.516 0.465-2.182l-0.014 0.034s1.256-0.402 4.124 1.537c1.124-0.321 2.415-0.506 3.749-0.506s2.625 0.185 3.849 0.53l-0.1-0.024c2.849-1.939 4.105-1.537 4.105-1.537 0.285 0.642 0.451 1.39 0.451 2.177 0 0.642-0.11 1.258-0.313 1.83l0.012-0.038c0.953 1.032 1.538 2.416 1.538 3.937 0 0.031 0 0.061-0.001 0.091v-0.005c0 5.761-3.505 7.029-6.842 7.398 0.632 0.647 1.022 1.532 1.022 2.509 0 0.093-0.004 0.186-0.011 0.278l0.001-0.012c0 2.007-0.019 3.619-0.019 4.106 0 0.394 0.262 0.862 1.031 0.712 6.028-2.029 10.292-7.629 10.292-14.226 0-8.272-6.706-14.977-14.977-14.977h-0.019z"/>
+          </svg>
+            <span>GitHub</span>
+          </span>
+          <!-- Vercel -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="Control de versiones Git">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="m12 1.608 12 20.784H0Z"/>
+            </svg>
+            <span>Vercel</span>
+          </span>
+
+          <!-- SQL -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="Bases de Datos SQL & WinForms">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="12" cy="6.5" rx="7" ry="2.8" fill="#8b5cf6" fill-opacity="0.25" stroke="#c084fc" stroke-width="1.7"/>
+              <path d="M5 6.5V12C5 13.55 8.13 14.8 12 14.8C15.87 14.8 19 13.55 19 12V6.5" stroke="#c084fc" stroke-width="1.7"/>
+              <path d="M5 12V17.5C5 19.05 8.13 20.3 12 20.3C15.87 20.3 19 19.05 19 17.5V12" stroke="#c084fc" stroke-width="1.7"/>
+            </svg>
+            <span>SQL</span>
+          </span>
+          <!-- Winform -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="Bases de Datos SQL & WinForms">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="2" fill="#0078D4" fill-opacity="0.15" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M2.5 8H21.5" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="5.5" cy="5.8" r="0.7" fill="#7DD3FC"/>
+            <circle cx="8" cy="5.8" r="0.7" fill="#7DD3FC"/>
+            <rect x="5" y="11" width="6" height="6" rx="1" fill="#0078D4" stroke="#7DD3FC" stroke-width="1"/>
+            <path d="M14 12H19M14 15H18M14 18H17" stroke="#7DD3FC" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span>WinForm</span>
+          </span>
+          <!-- Figma -->
+          <span class="tech-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-mono text-xs text-slate-200 cursor-default" title="Bases de Datos SQL & WinForms">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zM8.148 1.471c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/>
+          </svg>
+            <span>Figma</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. Botones de Acción Directa y Tarjetas -->
+      <section aria-label="Enlaces principales" class="space-y-3.5">
+
+        <!-- 01: BOTÓN DIRECTO PORTAFOLIO WEB -->
+        <a
+          id="portfolio-direct-btn"
+          href="https://cristophervasquez.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="featured-card group w-full text-left rounded-2xl p-6 sm:p-7 relative overflow-hidden cursor-pointer block"
+        >
+          <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/15 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-purple-100">
+                01 / MI PORTAFOLIO WEB
+              </span>
+              <span id="portfolio-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 font-mono text-[10px] uppercase tracking-wider text-white">
+                En desarrollo
+              </span>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4 arrow-diagonal"></i>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2.5 mb-1.5">
+            <i data-lucide="globe" class="w-6 h-6 text-purple-100 shrink-0"></i>
+            <h2 class="font-display font-bold text-2xl sm:text-[1.7rem] text-white tracking-tight">
+              Explora mi Portafolio
+            </h2>
+          </div>
+          <p id="portfolio-subtitle" class="font-mono text-xs sm:text-sm text-purple-100/90">
+            Proyectos, diseño UI y desarrollo web &middot; Acceso directo
+          </p>
+        </a>
+
+        <!-- GRID DE 2 COLUMNAS: LINKEDIN, GITHUB, CORREO DIRECTO Y GET ON BOARD -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- 02: Botón Directo LinkedIn -->
+          <a
+            id="linkedin-direct-btn"
+            href="https://www.linkedin.com/in/cristopher-v%C3%A1squez-sandoval-28b089424/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card group rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-[#0a66c2]/20 border border-[#38bdf8]/30 flex items-center justify-center shrink-0 group-hover:border-[#38bdf8]/70 transition-colors">
+                <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] text-purple-400/90 block">02 / RED</span>
+                <h3 class="font-semibold text-base text-white truncate">LinkedIn</h3>
+                <p class="text-[11px] text-slate-400 truncate">Conecta conmigo</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-purple-400 arrow-diagonal shrink-0"></i>
+          </a>
+
+          <!-- 03: Botón Directo GitHub -->
+          <a
+            id="github-direct-btn"
+            href="https://github.com/Adael-Labs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card group rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center shrink-0 group-hover:border-purple-300/70 transition-colors">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017C2 16.442 4.865 20.197 8.839 21.522C9.339 21.614 9.521 21.305 9.521 21.039C9.521 20.801 9.512 20.171 9.508 19.335C6.726 19.941 6.139 17.992 6.139 17.992C5.685 16.834 5.029 16.526 5.029 16.526C4.121 15.905 5.098 15.918 5.098 15.918C6.101 15.989 6.629 16.95 6.629 16.95C7.521 18.481 8.97 18.039 9.539 17.783C9.631 17.136 9.889 16.694 10.175 16.443C7.954 16.19 5.62 15.331 5.62 11.494C5.62 10.401 6.01 9.507 6.649 8.807C6.546 8.554 6.203 7.536 6.747 6.158C6.747 6.158 7.586 5.889 9.497 7.185C10.295 6.963 11.15 6.852 12 6.848C12.85 6.852 13.705 6.963 14.505 7.185C16.414 5.889 17.251 6.158 17.251 6.158C17.797 7.536 17.454 8.554 17.351 8.807C17.991 9.507 18.38 10.401 18.38 11.494C18.38 15.341 16.042 16.187 13.813 16.435C14.172 16.745 14.492 17.359 14.492 18.297C14.492 19.641 14.48 20.726 14.48 21.039C14.48 21.308 14.66 21.62 15.167 21.521C19.137 20.193 22 16.441 22 12.017C22 6.484 17.522 2 12 2Z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] text-purple-400/90 block">03 / CÓDIGO</span>
+                <h3 class="font-semibold text-base text-white truncate">GitHub</h3>
+                <p class="text-[11px] text-slate-400 truncate">Repositorios</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-purple-400 arrow-diagonal shrink-0"></i>
+          </a>
+
+          <!-- 04: Botón Directo Correo -->
+          <a
+            id="email-direct-btn"
+            href="mailto:cristopher.vasquez2@virginiogomez.cl?subject=Contacto%20desde%20Link%20in%20Bio"
+            class="bento-card group rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center shrink-0 group-hover:border-violet-300/70 transition-colors">
+                <i data-lucide="mail" class="w-5 h-5 text-purple-300"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] text-purple-400/90 block">04 / CORREO</span>
+                <h3 class="font-semibold text-base text-white truncate">Correo</h3>
+                <p class="text-[11px] text-slate-400 truncate">Escríbeme directo</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-purple-400 arrow-diagonal shrink-0"></i>
+          </a>
+
+          <!-- 05: Botón Directo Get on Board -->
+          <a
+            id="getonboard-direct-btn"
+            href="https://www.getonbrd.com/p/cristopher-vasquez-sandoval"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bento-card group rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/30 flex items-center justify-center shrink-0 group-hover:border-fuchsia-300/70 transition-colors">
+                <i data-lucide="briefcase" class="w-5 h-5 text-fuchsia-300"></i>
+              </div>
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] text-purple-400/90 block">05 / EMPLEO TECH</span>
+                <h3 class="font-semibold text-base text-white truncate">Get on Board</h3>
+                <p class="text-[11px] text-slate-400 truncate">Perfil &amp; vacantes</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-purple-400 arrow-diagonal shrink-0"></i>
+          </a>
+        </div>
+
+        <!-- 06: Proyectos & Prácticas -->
+        <button
+          type="button"
+          onclick="openModal('projects-modal')"
+          class="bento-card group w-full text-left rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer"
+        >
+          <div class="flex items-center gap-4 min-w-0">
+            <span class="font-mono text-xs text-purple-400/90 shrink-0">06</span>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-base sm:text-lg text-white">
+                Perfil &amp; Trayectoria
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">
+                Formación Académica, Stack Tecnológico, Enfoque & Disponibilidad.
+              </p>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-purple-400 arrow-diagonal shrink-0"></i>
+        </button>
+
+        <!-- 07: Descargar Currículum -->
+        <a
+          id="cv-download-btn"
+          href="assets/docs/CV-Cristopher-Vasquez.pdf"
+          download="CV-Cristopher-Vasquez.pdf"
+          class="bento-card group w-full text-left rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer"
+        >
+          <div class="flex items-center gap-4 min-w-0">
+            <span class="font-mono text-xs text-purple-400/90 shrink-0">07</span>
+            <div class="min-w-0">
+              <h3 class="font-semibold text-base sm:text-lg text-white">
+                Descargar Currículum
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-400 truncate mt-0.5">
+                CV en PDF &middot; Formación, stack y proyectos
+              </p>
+            </div>
+          </div>
+          <i data-lucide="download" class="w-5 h-5 text-purple-400 arrow-diagonal shrink-0"></i>
+        </a>
+
+      </section>
+    </div>
+
+    <!-- 4. Footer con Marca Registrada y Toggle FX -->
+    <footer class="mt-12 sm:mt-14 pt-6 border-t border-white/[0.07]">
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6">
+        <a id="footer-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#120f1d] border border-purple-500/25 hover:border-purple-400/60 font-mono text-xs text-purple-200 hover:text-white transition-colors">
+          LinkedIn
+        </a>
+        <a id="footer-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#120f1d] border border-purple-500/25 hover:border-purple-400/60 font-mono text-xs text-purple-200 hover:text-white transition-colors">
+          GitHub
+        </a>
+        <a id="footer-getonboard-link" href="https://www.getonbrd.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#120f1d] border border-purple-500/25 hover:border-purple-400/60 font-mono text-xs text-purple-200 hover:text-white transition-colors">
+          Get on Board
+        </a>
+        <a id="footer-portfolio-link" href="https://cristophervasquez.dev" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-[#120f1d] border border-purple-500/25 hover:border-purple-400/60 font-mono text-xs text-purple-200 hover:text-white transition-colors">
+          Portafolio
+        </a>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs font-mono text-slate-400 text-center sm:text-left">
+        <span>
+          &lt; aprender. codificar. evolucionar. /&gt; &middot; <br> <strong class="font-medium text-purple-300 item"> Cristopher Vásquez&reg; </strong>
+        </span>
+
+        <button
+          type="button"
+          id="fx-toggle-btn"
+          onclick="toggleBackgroundFX()"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#120f1d] border border-purple-500/25 text-purple-300 hover:border-purple-400/60 transition-colors cursor-pointer shrink-0"
+          title="Alternar intensidad del código en el fondo"
+        >
+          <span id="fx-indicator" class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+          <span id="fx-label">FX: ON</span>
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MODAL: PERFIL Y TRAYECTORIA (06) -->
+  <div id="projects-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'projects-modal')">
+    <div class="modal-panel w-full max-w-lg rounded-2xl bg-[#100e18] border border-purple-500/35 p-6 shadow-2xl shadow-purple-950/60 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="font-mono text-xs text-purple-400 uppercase tracking-wider">06 / PERFIL &amp; TRAYECTORIA</span>
+          <h3 class="font-display font-bold text-xl text-white mt-0.5"> Perfil Profesional </h3>
+        </div>
+        <button type="button" onclick="closeModal('projects-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-400 mb-4">
+        Estudiante de Ingeniería en Informática enfocado en desarrollo de software, lógica, datos e interfaces funcionales.
+      </p>
+
+      <div class="space-y-3">
+        <div class="p-4 rounded-xl bg-[#161322] border border-purple-500/20">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h4 class="font-semibold text-white text-sm sm:text-base"> Ingeniería en Informática </h4>
+            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[11px]">2DO AÑO </span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Bases en programación orientada a objetos, arquitectura de hardware, bases de datos y desarrollo de software en Instituto Profesional Virginio Gómez.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#161322] border border-purple-500/20">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h4 class="font-semibold text-white text-sm sm:text-base">Software, Datos e Interfaces</h4>
+            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[11px]">DEV · DATOS · UI</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+           Trabajo tanto en lógica y bases de datos como en interfaces y experiencia de usuario, adaptando cada herramienta al problema.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#161322] border border-purple-500/20">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h4 class="font-semibold text-white text-sm sm:text-base">Ejecución &amp; Adaptabilidad</h4>
+            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[11px]">PRÁCTICAS · FREELANCE</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Resolución directa de problemas, aprendizaje rápido y disposición para sumar en proyectos reales, prácticas o colaboraciones.
+          </p>
+        </div>
+
+      
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closeModal('projects-modal')" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          Listo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación Flotante -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#181429] border border-purple-400/50 text-purple-100 font-mono text-xs shadow-xl shadow-black/70 flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+    <span id="toast-message">Acción completada</span>
+  </div>
+
+  <!-- Scripts del Proyecto -->
+  <script src="js/code-bg.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
